@@ -89,6 +89,20 @@ enabled = true
 hiddenBundleIDs = []
 rehideIntervalSeconds = 5.0
 
+[monitors]
+
+[[monitors.ranking]]
+displayUUID = "37D8832A-2D66-02CA-B9F7-8F30A301B230"
+name = "Built-in Retina Display"
+
+[[monitors.ranking]]
+displayUUID = "5A6EE440-389B-4DF7-A3D2-52578B484D75"
+name = "ASUS VA27EHE"
+
+[[monitors.ranking]]
+displayUUID = "DCF909AB-C2EB-4267-AABA-779B80BA7B9C"
+name = "Q27B36X"
+
 [mouseWarp]
 constrainToArrangement = false
 enabled = true
@@ -1058,15 +1072,15 @@ layoutType = "niri"
 name = "1"
 
 [workspaces.monitorAssignment]
-type = "main"
+type = "tertiary"
 
 [[workspaces]]
 id = "454CECD4-5E9D-4ED1-95D7-979D48817F5F"
-layoutType = "dwindle"
+layoutType = "niri"
 name = "2"
 
 [workspaces.monitorAssignment]
-type = "main"
+type = "secondary"
 
 [[workspaces]]
 id = "BEB842B5-E894-4791-9FD1-397C3CDD3538"
@@ -1074,7 +1088,7 @@ layoutType = "niri"
 name = "3"
 
 [workspaces.monitorAssignment]
-type = "main"
+type = "secondary"
 
 [[workspaces]]
 id = "248AA883-2261-4D45-943C-79C0E46A232B"
@@ -1099,7 +1113,7 @@ layoutType = "niri"
 name = "6"
 
 [workspaces.monitorAssignment]
-type = "secondary"
+type = "main"
 
 [[workspaces]]
 displayName = "7"
@@ -1108,7 +1122,7 @@ layoutType = "niri"
 name = "7"
 
 [workspaces.monitorAssignment]
-type = "secondary"
+type = "main"
 
 [[workspaces]]
 id = "0E18F6B0-345A-4078-8B21-33641F07A861"
@@ -1116,7 +1130,7 @@ layoutType = "niri"
 name = "8"
 
 [workspaces.monitorAssignment]
-type = "main"
+type = "secondary"
 
 [[workspaces]]
 id = "8D4D711C-2B2F-4FEC-86BF-FA952037738A"
@@ -1124,4 +1138,4 @@ layoutType = "niri"
 name = "9"
 
 [workspaces.monitorAssignment]
-type = "main"
+type = "tertiary"
