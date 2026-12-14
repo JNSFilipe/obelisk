@@ -160,7 +160,7 @@ opam-env
 $env.config.keybindings = ($env.config.keybindings | append {
     name: cmux_sessionizer
     modifier: alt
-    keycode: char_space
+    keycode: space
     mode: [emacs vi_insert vi_normal]
     event: {
         send: executehostcommand
