@@ -182,6 +182,7 @@ make brew-orphans            # list formulae not declared in homebrew.nix
 
 ```
 flake.nix                  Entry point; the host list lives here
+Casks/                     Homebrew casks for apps with no upstream cask (tap jnsfilipe/obelisk)
 nix/
   darwin.nix               System: nix settings, macOS defaults, users
   homebrew.nix             Default package source: brew formulae + casks
@@ -248,6 +249,7 @@ break the machine that is not in front of you.
 |------|-------|-----|
 | CLI tools | `nix/homebrew.nix` brews | Default source; one upgrade path for everything |
 | GUI apps | `nix/homebrew.nix` casks | Plus CLIs shipped only as casks (`claude-code`, `codex`) |
+| Apps with no upstream cask | `Casks/` in this repo | The repo is also the `jnsfilipe/obelisk` tap, cloned from the local checkout; currently Rex |
 | Packages unavailable in Homebrew | `nix/packages.nix` or the relevant Nix module | Only after checking formulae and casks; currently tmux plugins, with no standalone runtime exceptions |
 | Shell / tool config | `nix/home.nix` `programs.*` or generated files | Configuration only; never a reason to install a second binary |
 | App configs (no module) | `configs/` | Symlinked live into `~/.config/` |

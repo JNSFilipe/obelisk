@@ -1,4 +1,9 @@
-{ hostProfile, lib, ... }:
+{
+  flakeRoot,
+  hostProfile,
+  lib,
+  ...
+}:
 
 # ── nix-darwin homebrew integration ──────────────────────────────────────────
 # Homebrew is the package source whenever it offers a formula or cask,
@@ -21,6 +26,12 @@ in
       "d12frosted/emacs-plus"
       "netbirdio/tap"
       "neomacs-core/tap"
+      # This repository doubles as a tap for apps with no upstream cask
+      # (Casks/).  Cloned from the local checkout, so only committed casks count.
+      {
+        name = "jnsfilipe/obelisk";
+        clone_target = flakeRoot;
+      }
     ];
 
     onActivation = {
@@ -104,6 +115,7 @@ in
       # ── Build tools ────────────────────────────────────────────────────────
       "make" # GNU make as `gmake` (Apple's 3.81 stays as `make`)
       "cmake"
+      "automake" # pulls in autoconf
       "pkgconf" # provides the pkg-config shim
       "act" # run GitHub Actions locally
 
@@ -164,6 +176,20 @@ in
       "libusb" # USB device access (needed for rpiboot, etc.)
       "rpiboot" # boot Raspberry Pi CM/Zero over USB
 
+      # ── Embedded / cross compilers ─────────────────────────────────────────
+      "arduino-cli"
+      "arm-none-eabi-gcc"
+      "sdcc" # Small Device C Compiler (8051, STM8, Z80, …)
+      "i686-elf-grub" # GRUB for i686-elf OS development
+
+      # ── Media ──────────────────────────────────────────────────────────────
+      "ffmpeg"
+      "portaudio"
+
+      # ── Disk images / reverse engineering ──────────────────────────────────
+      "wimlib" # Windows .wim images (Windows install media)
+      "ghidra"
+
       # ── AI coding assistants ───────────────────────────────────────────────
       # claude-code and codex have no formula — see casks below.
       "codex-acp" # Codex Agent Client Protocol adapter
@@ -191,6 +217,7 @@ in
 
       # ── Terminals ──────────────────────────────────────────────────────────
       "kitty"
+      "jnsfilipe/obelisk/rex" # Rex terminal multiplexer; cask in Casks/rex.rb
       # "cmux"
       # "wezterm"
       "ghostty"
@@ -236,6 +263,7 @@ in
 
       # ── Productivity ───────────────────────────────────────────────────────
       "claude"
+      "chatgpt"
       "codex-app"
       "shortcat"
 
@@ -258,6 +286,8 @@ in
       "orbstack"
       "parallels"
       "warp"
+      "hopper-disassembler"
+      "solidcraft" # parametric 3D CAD
       # "docker-desktop"
 
       # ── Utilities ──────────────────────────────────────────────────────────
@@ -272,7 +302,6 @@ in
       # ── Personal accounts / leisure / home hardware ────────────────────────
       "notion"
       "notion-calendar"
-      "chatgpt"
       "bitwarden"
       "tradingview"
       "whatsapp"

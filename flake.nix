@@ -77,6 +77,7 @@
           ++ extraModules;
           specialArgs = {
             inherit
+              flakeRoot
               homeDirectory
               hostName
               hostProfile
